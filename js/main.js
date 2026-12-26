@@ -6,20 +6,13 @@
 
 /* ---------- Tecnologias (ícones via CDN devicon) ---------- */
 const TECNOLOGIAS = [
-  { nome: "JavaScript", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  { nome: "Node.js", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  { nome: "Flutter", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
-  { nome: "Dart", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
-  { nome: "Python", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-  { nome: "C", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
   { nome: "C++", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
-  { nome: "C#", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" },
-  { nome: "Java", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
   { nome: "Arduino", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" },
   { nome: "ESP32", icone: null, sigla: "32" },
-  { nome: "Raspberry Pi", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" },
-  { nome: "Unity", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" },
-  { nome: "Git", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" }
+  { nome: "JavaScript", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  { nome: "GitHub", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+  { nome: "Python", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+  { nome: "Unity", icone: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" }
 ];
 
 function montarTecnologias() {
