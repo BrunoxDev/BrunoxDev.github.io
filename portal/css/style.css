@@ -55,3 +55,16 @@ th{color:var(--mut)}
 .cabecalho-aluno .logo-escola{width:64px;height:64px;border-radius:14px}
 
 .campo-senha{display:flex;gap:8px;align-items:center}.campo-senha input{flex:1}.olho{background:none;border:none;font-size:22px;cursor:pointer;padding:6px}
+
+/* rede social do mural: curtidas e comentários */
+.post-social{border-top:1px solid #334155;margin-top:14px;padding-top:12px;display:grid;gap:10px}
+.btn-curtir{justify-self:start;background:var(--card2);color:var(--txt);border:1px solid #475569;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-weight:700}
+.btn-curtir:hover{border-color:var(--acc)}
+.btn-curtir.curtido{background:#4c1d3f;border-color:#f472b6;color:#fbcfe8}
+.comentarios{display:grid;gap:8px}
+.comentario{background:#0b1220;border:1px solid #1e293b;border-radius:12px;padding:10px 14px}
+.comentario p{margin:4px 0}
+.btn-excluir-comentario{background:none;border:none;color:var(--err);cursor:pointer;padding:0;font:inherit;font-size:.82rem}
+.form-comentario{display:flex;gap:8px;align-items:center}
+.form-comentario input{flex:1;margin:0}
+@media(max-width:640px){.form-comentario{flex-direction:column;align-items:stretch}}

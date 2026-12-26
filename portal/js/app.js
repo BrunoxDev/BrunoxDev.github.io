@@ -32,11 +32,17 @@ function seed() {
       {id:"aluno1", username:"maria.silva", password:"aluno123", role:"student", name:"Maria Silva (exemplo)", school_id:"clip", class_id:"c1"}
     ],
     announcements: [
-      {id:uid(), school_id:"clip", class_id:null, title:"Bem-vindos ao Portal! 🎉", body:"Aqui vocês veem os avisos, os prazos e enviam os projetos. Qualquer dúvida, falem comigo na aula.", attachment_name:null, created_at:hoje()},
-      {id:uid(), school_id:"clip", class_id:"c1", title:"Dica da semana 💡", body:"Antes de entregar o projeto, testem ele do começo ao fim pelo menos uma vez.", attachment_name:null, created_at:hoje()}
+      {id:"aviso1", school_id:"clip", class_id:null, title:"Bem-vindos ao Portal! 🎉", body:"Aqui vocês veem os avisos, os prazos e enviam os projetos. Qualquer dúvida, falem comigo na aula.", attachment_name:null, created_at:hoje()},
+      {id:"aviso2", school_id:"clip", class_id:"c1", title:"Dica da semana 💡", body:"Antes de entregar o projeto, testem ele do começo ao fim pelo menos uma vez.", attachment_name:null, created_at:hoje()}
     ],
     assignments: [
       {id:"a1", school_id:"clip", class_id:"c1", title:"Projeto: meu primeiro site", description:"Crie uma página sobre um tema que você gosta e envie o arquivo ou o link.", due_date:"2027-03-15"}
+    ],
+    post_likes: [
+      {id:uid(), announcement_id:"aviso1", user_id:"aluno1", created_at:hoje()}
+    ],
+    post_comments: [
+      {id:uid(), announcement_id:"aviso1", author_id:"aluno1", author_name:"Maria Silva (exemplo)", body:"Que legal, professor! 🎉", created_at:hoje()}
     ],
     submissions: [
       {id:uid(), assignment_id:"a1", student_id:"aluno1", description:"Fiz um site sobre dinossauros!", link:"", file_name:"site-maria.zip", status:"pendente", grade:null, feedback:null, created_at:hoje()}
@@ -48,6 +54,8 @@ function loadDb() {
   try { db = JSON.parse(localStorage.getItem("portal-demo-db")); } catch(e) { db = null; }
   if (!db) { db = seed(); }
   const logosPadrao = {clip:"https://www.google.com/s2/favicons?domain=colegioclip.com.br&sz=128",continental:"https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=375,fit=crop/YZ9lx204w6T8G313/design-sem-nome-24-Yan3kKlGwbi38pyx.png",pei:"https://images.seeklogo.com/logo-png/43/1/brasao-do-estado-de-sao-paulo-logo-png_seeklogo-437507.png",estadual2:"https://images.seeklogo.com/logo-png/43/1/brasao-do-estado-de-sao-paulo-logo-png_seeklogo-437507.png"};
+  if (!Array.isArray(db.post_likes)) db.post_likes = [];
+  if (!Array.isArray(db.post_comments)) db.post_comments = [];
   (db.schools||[]).forEach(s=>{ if(!s.logo && logosPadrao[s.id]) s.logo=logosPadrao[s.id]; });
   saveDb();
 }
@@ -120,6 +128,100 @@ function viewLogin(schoolId) {
   };
 }
 
+
+/* ---------- rede social do mural (curtidas e comentários) ----------
+   Só o professor posta avisos. Aluno curte/comenta apenas nos avisos
+   da própria escola/turma: no modo real quem garante isso é o RLS
+   (supabase/rede-social.sql); no demo, o filtro por escola abaixo. */
+let interacoes = {likes: [], comments: [], indisponivel: false};
+async function carregarInteracoes(announcements) {
+  const ids = announcements.map(a => a.id);
+  interacoes = {likes: [], comments: [], indisponivel: false};
+  if (!ids.length) return;
+  if (DEMO) {
+    interacoes.likes = (db.post_likes || []).filter(l => ids.includes(l.announcement_id));
+    interacoes.comments = (db.post_comments || []).filter(c => ids.includes(c.announcement_id))
+      .slice().sort((x, y) => String(x.created_at).localeCompare(String(y.created_at)));
+  } else {
+    const likes = await sb.from("post_likes").select("announcement_id,user_id").in("announcement_id", ids);
+    const comments = await sb.from("post_comments").select("*").in("announcement_id", ids)
+      .order("created_at", {ascending: true});
+    if (likes.error || comments.error) { interacoes.indisponivel = true; return; }
+    interacoes.likes = likes.data || [];
+    interacoes.comments = comments.data || [];
+  }
+}
+function nomeAutorComentario(c) {
+  if (c.author_name) return c.author_name;
+  const u = DEMO ? (db.users || []).find(x => x.id === c.author_id) : null;
+  return u ? u.name : "Aluno";
+}
+function renderSocial(a) {
+  const likes = interacoes.likes.filter(l => l.announcement_id === a.id);
+  const euCurti = likes.some(l => l.user_id === session.id);
+  const comments = interacoes.comments.filter(c => c.announcement_id === a.id);
+  return `<div class="post-social">
+    <button type="button" class="btn-curtir ${euCurti ? "curtido" : ""}" aria-pressed="${euCurti}"
+      onclick="curtir('${a.id}')">${euCurti ? "❤️" : "🤍"} Curtir · ${likes.length}</button>
+    <span class="meta">💬 ${comments.length} comentário${comments.length === 1 ? "" : "s"}</span>
+    ${interacoes.indisponivel ? `<p class="meta">Curtidas e comentários em breve por aqui. 🙂</p>` : `
+    <div class="comentarios">
+      ${comments.map(c => `<div class="comentario"><b>${esc(nomeAutorComentario(c))}</b>
+        <span class="meta">${fmtData(c.created_at)}</span><p>${esc(c.body)}</p>
+        ${(c.author_id === session.id || session.role === "admin")
+          ? `<button type="button" class="btn-excluir-comentario" onclick="excluirComentario('${c.id}')">Excluir</button>` : ""}
+        </div>`).join("") || `<p class="meta">Nenhum comentário ainda. Seja o primeiro! 💬</p>`}
+    </div>
+    <form class="form-comentario" onsubmit="return comentar(event,'${a.id}')">
+      <input name="texto" maxlength="500" required placeholder="Escreva um comentário..." aria-label="Escreva um comentário">
+      <button class="btn pequeno">Comentar</button>
+    </form>`}
+  </div>`;
+}
+function recarregarMural() { if (session.role === "admin") viewAdmin(); else viewAluno(); }
+window.curtir = async announcementId => {
+  if (DEMO) {
+    const i = db.post_likes.findIndex(l => l.announcement_id === announcementId && l.user_id === session.id);
+    if (i >= 0) db.post_likes.splice(i, 1);
+    else db.post_likes.push({id: uid(), announcement_id: announcementId, user_id: session.id, created_at: hoje()});
+    saveDb();
+  } else {
+    const euCurti = interacoes.likes.some(l => l.announcement_id === announcementId && l.user_id === session.id);
+    const {error} = euCurti
+      ? await sb.from("post_likes").delete().eq("announcement_id", announcementId).eq("user_id", session.id)
+      : await sb.from("post_likes").insert({announcement_id: announcementId, user_id: session.id});
+    if (error) return alert("Não deu pra curtir agora. Tente de novo.");
+  }
+  recarregarMural();
+};
+window.comentar = (e, announcementId) => {
+  e.preventDefault();
+  const texto = e.target.texto.value.trim();
+  if (!texto) return false;
+  (async () => {
+    if (DEMO) {
+      db.post_comments.push({id: uid(), announcement_id: announcementId, author_id: session.id,
+        author_name: session.name, body: texto, created_at: hoje()});
+      saveDb();
+    } else {
+      const {error} = await sb.from("post_comments")
+        .insert({announcement_id: announcementId, author_id: session.id, body: texto});
+      if (error) return alert("Não deu pra comentar agora. Tente de novo.");
+    }
+    recarregarMural();
+  })();
+  return false;
+};
+window.excluirComentario = async id => {
+  if (!confirm("Excluir este comentário?")) return;
+  if (DEMO) { db.post_comments = db.post_comments.filter(c => c.id !== id); saveDb(); }
+  else {
+    const {error} = await sb.from("post_comments").delete().eq("id", id);
+    if (error) return alert("Não deu pra excluir agora.");
+  }
+  recarregarMural();
+};
+
 /* ---------- área do aluno ---------- */
 let abaAluno = "mural";
 async function viewAluno() {
@@ -134,12 +236,14 @@ async function viewAluno() {
     assignments = (await sb.from("assignments").select("*").order("due_date")).data || [];
     submissions = (await sb.from("submissions").select("*").eq("student_id", session.id)).data || [];
   }
+  announcements = announcements.slice().sort((x,y) => String(y.created_at).localeCompare(String(x.created_at)));
+  await carregarInteracoes(announcements);
   const abas = [["mural","📌 Mural"],["prazos","📅 Prazos"],["entregas","📤 Minhas entregas"],["feedback","⭐ Feedback e notas"]];
   let corpo = "";
   if (abaAluno === "mural") {
     corpo = announcements.length ? announcements.map(a => `<div class="item"><h4>${esc(a.title)}</h4>
       <p>${esc(a.body)}</p>${a.attachment_name ? `<p class="meta">📎 ${esc(a.attachment_name)}</p>` : ""}
-      <p class="meta">${fmtData(a.created_at)}</p></div>`).join("") : `<div class="item">Nenhum aviso ainda.</div>`;
+      <p class="meta">${fmtData(a.created_at)}</p>${renderSocial(a)}</div>`).join("") : `<div class="item">Nenhum aviso ainda.</div>`;
   } else if (abaAluno === "prazos") {
     corpo = assignments.length ? assignments.map(a => {
       const feita = submissions.find(s => s.assignment_id === a.id);
@@ -238,6 +342,8 @@ async function viewAdmin() {
     assignments=(await sb.from("assignments").select("*").order("due_date")).data||[];
     submissions=(await sb.from("submissions").select("*").order("created_at",{ascending:false})).data||[];
   }
+  announcements = announcements.slice().sort((x,y) => String(y.created_at).localeCompare(String(x.created_at)));
+  await carregarInteracoes(announcements);
   window._admin = {schools, classes, students, assignments, submissions};
   const pendentes = submissions.filter(s => s.status !== "corrigida");
   const nomeAluno = id => { const u = students.find(x=>x.id===id); return u ? (u.name||u.full_name||u.username) : "Aluno"; };
@@ -281,7 +387,7 @@ async function viewAdmin() {
       <label>Anexo (opcional)</label><input id="avAnexo" type="file">
       <button class="btn" style="width:100%">Publicar no mural</button></form>
       <div class="lista">${announcements.map(a=>`<div class="item"><h4>${esc(a.title)}</h4><p>${esc(a.body)}</p>
-      <p class="meta">${esc(nomeEscola(a.school_id))} · ${fmtData(a.created_at)}${a.attachment_name?` · 📎 ${esc(a.attachment_name)}`:""}</p></div>`).join("")}</div>`;
+      <p class="meta">${esc(nomeEscola(a.school_id))} · ${fmtData(a.created_at)}${a.attachment_name?` · 📎 ${esc(a.attachment_name)}`:""}</p>${renderSocial(a)}</div>`).join("")}</div>`;
   } else if (abaAdmin === "prazos") {
     corpo = `<form class="card form" id="fPrazo" style="max-width:640px"><h3>Criar entrega / prazo</h3>
       <label>Turma</label><select id="prTurma">${classes.map(c=>`<option value="${c.id}">${esc(nomeEscola(c.school_id))} — ${esc(c.name)}</option>`).join("")}</select>
