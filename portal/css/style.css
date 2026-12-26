@@ -68,3 +68,14 @@ th{color:var(--mut)}
 .form-comentario{display:flex;gap:8px;align-items:center}
 .form-comentario input{flex:1;margin:0}
 @media(max-width:640px){.form-comentario{flex-direction:column;align-items:stretch}}
+
+/* aula ao vivo + ponto surpresa */
+.aula-live{background:linear-gradient(135deg,#3b0764,#1e293b);border:2px solid var(--acc2);border-radius:var(--r);padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.aula-live-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cronometro{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
+.btn-ponto{background:linear-gradient(90deg,#f59e0b,#f43f5e);color:#fff;border:0;border-radius:14px;padding:16px 28px;font-size:1.15rem;font-weight:800;cursor:pointer;font:inherit;animation:pulso 1s infinite alternate}
+.btn-ponto:hover{filter:brightness(1.12)}
+@keyframes pulso{from{transform:scale(1);box-shadow:0 0 0 0 rgba(244,63,94,.55)}to{transform:scale(1.05);box-shadow:0 0 0 14px rgba(244,63,94,0)}}
+.ponto-pego{font-size:1.1rem;font-weight:700;color:var(--ok)}
+.tabela-wrap{overflow-x:auto;border-radius:var(--r)}
+.tabela-wrap table{min-width:760px}
