@@ -103,10 +103,11 @@ function configurarFiltro() {
 
   const nomes = {
     todos: "todos os projetos",
-    mobile: "projetos mobile",
-    iot: "projetos de IoT e robótica",
-    jogos: "projetos de jogos",
-    ensino: "projetos de ensino"
+    "flutter-dart": "projetos Flutter / Dart",
+    "php-node": "projetos PHP / Node.js",
+    "arduino-esp32": "projetos Arduino / ESP32",
+    "python-cpp-csharp": "projetos Python / C++ / C#",
+    mecatronica: "projetos de mecatrônica"
   };
 
   function aplicar(filtro) {
@@ -238,7 +239,7 @@ async function carregarPosts(){
   });
 }
 
-const CAT_NOME={mobile:"Mobile",iot:"IoT & Robótica",jogos:"Jogos",ensino:"Ensino",web:"Web / Back-end",outros:"Outros"};
+const CAT_NOME={"flutter-dart":"Flutter / Dart","php-node":"PHP / Node.js","arduino-esp32":"Arduino / ESP32","python-cpp-csharp":"Python / C++ / C#",mecatronica:"Mecatrônica",mobile:"Mobile",iot:"IoT & Robótica",jogos:"Jogos",ensino:"Ensino",web:"Web / Back-end",outros:"Outros"};
 async function carregarProjetosBanco(){
   const grid=document.getElementById("projectsGrid"); if(!grid||!sbSite) return;
   const {data,error}=await sbSite.from("site_projects").select("*").order("created_at",{ascending:false});
