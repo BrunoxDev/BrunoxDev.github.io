@@ -1797,7 +1797,7 @@ function ligarFormsAdmin() {
       caixa.innerHTML = `<div class="sucesso">Criando login do aluno...</div>`;
       try {
         const {data, error} = await sb.functions.invoke("smart-endpoint", {
-          body: {nome, class_id: turma.id, school_id: turma.school_id}
+          body: {nome, class_id: turma.id, school_id: turma.school_id, turma_nome: turma.name}
         });
         if (error || !data || data.erro) { let det=(data&&data.erro)||""; if(!det&&error&&error.context){try{const j=await error.context.json();det=j.erro||j.message||"";}catch{}} throw new Error(det||(error&&error.message)||"falha"); }
         const texto = `Portal do Aluno — usuário: ${data.username} · senha: ${data.senha}`;
