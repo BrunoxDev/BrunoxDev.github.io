@@ -1799,7 +1799,7 @@ function ligarFormsAdmin() {
         const {data, error} = await sb.functions.invoke("smart-endpoint", {
           body: {nome, class_id: turma.id, school_id: turma.school_id}
         });
-        if (error || !data || data.erro) throw new Error((data && data.erro) || (error && error.message) || "falha");
+        if (error || !data || data.erro) { let det=(data&&data.erro)||""; if(!det&&error&&error.context){try{const j=await error.context.json();det=j.erro||j.message||"";}catch{}} throw new Error(det||(error&&error.message)||"falha"); }
         const texto = `Portal do Aluno — usuário: ${data.username} · senha: ${data.senha}`;
         caixa.innerHTML = `<div class="sucesso">Aluno criado! Entregue pra ele:<div class="senha-gerada">${esc(data.username)}<br>${esc(data.senha)}</div><button type="button" class="btn" id="copiarAluno">📋 Copiar usuário e senha</button></div>`;
         $("#copiarAluno").onclick = async () => {
