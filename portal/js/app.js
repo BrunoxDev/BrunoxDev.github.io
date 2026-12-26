@@ -95,10 +95,11 @@ function viewLogin(schoolId) {
       <p class="meta">Use o usuário e a senha que o professor Bruno te entregou. São só seus, não compartilhe.</p>
       <div id="loginErro"></div>
       <label>Usuário</label><input id="usuario" autocomplete="username" required placeholder="ex.: maria.silva">
-      <label>Senha</label><input id="senha" type="password" autocomplete="current-password" required>
+      <label>Senha</label><div class="campo-senha"><input id="senha" type="password" autocomplete="current-password" required><button type="button" id="olho" class="olho" aria-label="Mostrar ou esconder a senha">👁️</button></div>
       <button class="btn" style="width:100%">Entrar</button>
       ${DEMO ? `<p class="meta" style="margin-top:14px">Demonstração — aluno: <b>maria.silva / aluno123</b> · professor: <b>bruno / admin123</b></p>` : ""}
     </form>`;
+    $("#olho").onclick=()=>{const i=$("#senha");i.type=i.type==="password"?"text":"password";$("#olho").textContent=i.type==="password"?"👁️":"🙈";};
   $("#formLogin").onsubmit = async e => {
     e.preventDefault();
     const usuario = $("#usuario").value.trim().toLowerCase(), senha = $("#senha").value;

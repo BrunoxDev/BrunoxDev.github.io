@@ -53,3 +53,5 @@ th{color:var(--mut)}
 .login-logo .logo-escola{width:110px;height:110px}
 .cabecalho-aluno{display:flex;align-items:center;gap:16px}
 .cabecalho-aluno .logo-escola{width:64px;height:64px;border-radius:14px}
+
+.campo-senha{display:flex;gap:8px;align-items:center}.campo-senha input{flex:1}.olho{background:none;border:none;font-size:22px;cursor:pointer;padding:6px}
