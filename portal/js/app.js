@@ -1793,7 +1793,23 @@ function ligarFormsAdmin() {
       saveDb();
       $("#alunoGerado").innerHTML = `<div class="sucesso">Aluno criado! Entregue pra ele:<div class="senha-gerada">${esc(username)}<br>${esc(senha)}</div></div>`;
     } else {
-      $("#alunoGerado").innerHTML = `<div class="erro">No modo real, criar login de aluno exige a função segura do servidor (veja o README, seção "Cadastrar alunos"). Usuário sugerido: <b>${esc(username)}</b></div>`;
+      const caixa = $("#alunoGerado");
+      caixa.innerHTML = `<div class="sucesso">Criando login do aluno...</div>`;
+      try {
+        const {data, error} = await sb.functions.invoke("criar-aluno", {
+          body: {nome, class_id: turma.id, school_id: turma.school_id}
+        });
+        if (error || !data || data.erro) throw new Error((data && data.erro) || (error && error.message) || "falha");
+        const texto = `Portal do Aluno — usuário: ${data.username} · senha: ${data.senha}`;
+        caixa.innerHTML = `<div class="sucesso">Aluno criado! Entregue pra ele:<div class="senha-gerada">${esc(data.username)}<br>${esc(data.senha)}</div><button type="button" class="btn" id="copiarAluno">📋 Copiar usuário e senha</button></div>`;
+        $("#copiarAluno").onclick = async () => {
+          try { await navigator.clipboard.writeText(texto); $("#copiarAluno").textContent = "✅ Copiado!"; }
+          catch { $("#copiarAluno").textContent = texto; }
+        };
+        $("#alunoNome").value = "";
+      } catch (err) {
+        caixa.innerHTML = `<div class="erro">Não consegui criar o aluno agora. Se é a primeira vez, falta ativar a função <b>criar-aluno</b> no Supabase (guia COMO-CRIAR-ALUNOS.md). Detalhe: ${esc(String(err && err.message || err))}</div>`;
+      }
     } };
   const fAv = $("#fAviso"); if (fAv) fAv.onsubmit = async e => { e.preventDefault();
     const anexo = $("#avAnexo").files[0];
