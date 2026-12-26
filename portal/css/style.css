@@ -79,3 +79,45 @@ th{color:var(--mut)}
 .ponto-pego{font-size:1.1rem;font-weight:700;color:var(--ok)}
 .tabela-wrap{overflow-x:auto;border-radius:var(--r)}
 .tabela-wrap table{min-width:760px}
+
+/* interações da aula: quiz, enquete, código ao vivo, dúvidas */
+.interacao{margin:14px 0}
+.opcoes{display:grid;gap:8px;margin-top:10px}
+.btn-opcao{background:var(--card2);color:var(--txt);border:1px solid #475569;border-radius:12px;padding:13px 16px;cursor:pointer;font:inherit;text-align:left;font-weight:600}
+.btn-opcao:hover{border-color:var(--acc);background:#31435f}
+.opcao-barra{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0}
+.opcao-barra .barra{background:#0b1220;border-radius:999px;height:16px;overflow:hidden}
+.opcao-barra .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:width .4s}
+.opcao-barra.correta{color:var(--ok);font-weight:700}
+.opcao-barra.correta .barra i{background:var(--ok)}
+.codigo{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:8px}
+@media(max-width:640px){.opcao-barra{grid-template-columns:1fr auto}.opcao-barra .barra{grid-column:1/-1}}
+
+/* cronograma, evolução */
+.linha-tempo{display:grid;gap:4px;margin-top:12px}
+.tempo-item{display:flex;gap:12px;padding:10px 12px;border-left:3px solid #334155;border-radius:0 12px 12px 0}
+.tempo-item.atual{background:#0b2a3f;border-left-color:var(--acc)}
+.tempo-item p{margin:4px 0}
+.tempo-ponto{font-size:1.1rem;line-height:1.4}
+.grafico{width:100%;height:auto;background:#0b1220;border-radius:12px}
+
+/* recursos liga/desliga por turma */
+.recursos-lista{display:grid;gap:6px;margin-top:16px}
+.recurso-toggle{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#0b1220;border:1px solid #1e293b;border-radius:12px;padding:13px 16px;cursor:pointer;color:var(--txt);font-size:1rem}
+.recurso-toggle input{display:none}
+.interruptor{flex:none;width:52px;height:29px;border-radius:999px;background:#475569;position:relative;transition:background .2s}
+.interruptor::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:left .2s}
+.recurso-toggle input:checked + .interruptor{background:var(--ok)}
+.recurso-toggle input:checked + .interruptor::after{left:26px}
+
+/* perfil do aluno: herói + bio */
+.avatar-heroi{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:1.7rem;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.avatar-heroi.grande{width:84px;height:84px;font-size:2.7rem}
+.perfil-card{text-align:center}
+.perfil-card .acoes{justify-content:center}
+.grade-herois{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:8px 0 18px}
+.opcao-heroi{display:grid;justify-items:center;gap:5px;background:#0b1220;border:2px solid #1e293b;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;color:var(--txt)}
+.opcao-heroi small{font-size:.78rem;line-height:1.15}
+.opcao-heroi input{display:none}
+.opcao-heroi:has(input:checked){border-color:var(--acc);background:#0b2a3f}
