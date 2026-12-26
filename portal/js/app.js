@@ -1,7 +1,7 @@
 "use strict";
 /* Portal do Aluno — Bruno Henrique
    Modo demonstração (sem chaves Supabase): dados em localStorage.
-   Modo real: Supabase Auth (usuario@portal.brunoxdev.local) + tabelas com RLS. */
+   Modo real: Supabase Auth (usuario@brunoxdev.github.io) + tabelas com RLS. */
 const CFG = window.PORTAL_CONFIG || {};
 const DEMO = !(CFG.supabaseUrl && CFG.supabaseAnonKey);
 const sb = DEMO ? null : window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
@@ -108,7 +108,7 @@ function viewLogin(schoolId) {
         if (!u) throw new Error("Usuário ou senha incorretos.");
         setSession({id:u.id, username:u.username, name:u.name, role:u.role, school_id:u.school_id, class_id:u.class_id});
       } else {
-        const {data, error} = await sb.auth.signInWithPassword({email: usuario + "@portal.brunoxdev.local", password: senha});
+        const {data, error} = await sb.auth.signInWithPassword({email: usuario + "@brunoxdev.github.io", password: senha});
         if (error) throw new Error("Usuário ou senha incorretos.");
         const {data: prof, error: e2} = await sb.from("profiles").select("*").eq("id", data.user.id).single();
         if (e2 || !prof) throw new Error("Perfil não encontrado. Fale com o professor.");
