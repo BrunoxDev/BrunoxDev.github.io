@@ -29,8 +29,10 @@
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#ensino">Ensino 2027</a></li>
         <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#posts">Posts</a></li>
         <li><a href="portal/">Portal do Aluno</a></li>
         <li><a class="menu-cta" href="#contato">Contato</a></li>
+        <li><button class="menu-login" id="btnLogin" type="button">🔐 Entrar</button></li>
       </ul>
     </nav>
   </header>
@@ -185,6 +187,28 @@
             <a class="project-link" href="https://github.com/BrunoxDev/aulas-ti" target="_blank" rel="noopener">Ver no GitHub →</a>
           </article>
         </div>
+
+        <form class="admin-box" id="formProjeto" hidden>
+          <h3>➕ Adicionar repositório / projeto</h3>
+          <div class="admin-grid">
+            <label>Nome<input id="projNome" required maxlength="120" placeholder="ex.: Carrinho seguidor de linha"></label>
+            <label>Link<input id="projLink" type="url" required placeholder="https://github.com/BrunoxDev/..."></label>
+            <label>Categoria
+              <select id="projCategoria">
+                <option value="mobile">Mobile</option>
+                <option value="iot">IoT &amp; Robótica</option>
+                <option value="jogos">Jogos</option>
+                <option value="ensino">Ensino</option>
+                <option value="web">Web / Back-end</option>
+                <option value="outros">Outros</option>
+              </select>
+            </label>
+            <label>Tecnologias<input id="projTech" maxlength="120" placeholder="ex.: Arduino · C++"></label>
+          </div>
+          <label>Descrição<textarea id="projDesc" rows="2" maxlength="400" placeholder="O que é esse projeto?"></textarea></label>
+          <button class="btn btn-primary" type="submit">Publicar projeto</button>
+          <p class="admin-msg" id="projMsg" role="status"></p>
+        </form>
       </div>
     </section>
 
@@ -258,10 +282,31 @@
       </div>
     </section>
 
+    <!-- ===== POSTS ===== -->
+    <section class="section" id="posts">
+      <div class="container">
+        <p class="section-eyebrow reveal">06 · Posts</p>
+        <h2 class="reveal">O que estou <span class="gradient">construindo</span></h2>
+        <p class="section-lead reveal">Atualizações, projetos novos e bastidores das aulas — direto da minha timeline.</p>
+
+        <form class="admin-box" id="formPost" hidden>
+          <h3>✍️ Novo post</h3>
+          <label>O que você quer contar?<textarea id="postTexto" rows="3" maxlength="1000" required placeholder="Hoje na aula de robótica..."></textarea></label>
+          <label>Link (opcional)<input id="postLink" type="url" placeholder="https://github.com/BrunoxDev/..."></label>
+          <button class="btn btn-primary" type="submit">Publicar</button>
+          <p class="admin-msg" id="postMsg" role="status"></p>
+        </form>
+
+        <div class="posts-timeline" id="postsTimeline">
+          <p class="posts-vazio" id="postsVazio">Carregando posts…</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CONTATO ===== -->
     <section class="section section-alt" id="contato">
       <div class="container contact reveal">
-        <p class="section-eyebrow">06 · Contato</p>
+        <p class="section-eyebrow">07 · Contato</p>
         <h2>Vamos <span class="gradient">conversar?</span></h2>
         <p>Quer falar sobre aulas, projetos, robótica educacional ou desenvolvimento? Meu canal aberto é o GitHub — veja meus projetos, abra uma issue ou acompanhe o que estou construindo.</p>
         <a class="btn btn-primary btn-lg" href="https://github.com/BrunoxDev" target="_blank" rel="noopener">
@@ -281,6 +326,22 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
+  <div class="login-overlay" id="loginOverlay" hidden>
+    <form class="login-box" id="formLogin" aria-label="Entrar como Bruno">
+      <button class="login-fechar" id="loginFechar" type="button" aria-label="Fechar">✕</button>
+      <h3>🔐 Área do Bruno</h3>
+      <p>Entre para publicar posts e adicionar projetos.</p>
+      <label>Usuário<input id="loginUsuario" autocomplete="username" required placeholder="bruno"></label>
+      <label>Senha
+        <span class="campo-senha"><input id="loginSenha" type="password" autocomplete="current-password" required>
+        <button type="button" id="loginOlho" class="olho" aria-label="Mostrar ou esconder a senha">👁️</button></span>
+      </label>
+      <button class="btn btn-primary" type="submit" style="width:100%">Entrar</button>
+      <p class="admin-msg" id="loginMsg" role="status"></p>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
