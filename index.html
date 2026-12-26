@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1020%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22monospace%22 font-weight=%22bold%22>B</text></svg>">
 </head>
 <body>
@@ -26,7 +26,7 @@
       <ul class="menu" id="menu">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#tecnologias">Tecnologias</a></li>
-        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
         <li><a href="#ensino">Ensino</a></li>
         <li><a href="#trajetoria">Trajetória</a></li>
         <li><a href="#posts">Posts</a></li>
@@ -52,7 +52,7 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78.36 1.55v2.3c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               Meu GitHub
             </a>
-            <a class="btn btn-ghost" href="#projetos">Ver projetos ↓</a>
+            <a class="btn btn-ghost" href="projetos.html">Ver projetos →</a>
             <a class="btn btn-primary" href="portal/">🎓 Portal do Aluno</a>
           </div>
           <ul class="hero-stats" aria-label="Resumo">
@@ -122,150 +122,14 @@
       </div>
     </section>
 
-    <!-- ===== PROJETOS ===== -->
+    <!-- ===== PROJETOS (prévia) ===== -->
     <section class="section" id="projetos">
       <div class="container">
         <p class="section-eyebrow reveal">03 · Projetos</p>
-        <h2 class="reveal">Meus <span class="gradient">projetos</span></h2>
-        <p class="section-lead reveal">33 projetos de código aberto no meu GitHub — clique em qualquer card para abrir o repositório. Use os filtros para explorar por categoria.</p>
+        <h2 class="reveal">Projetos em <span class="gradient">destaque</span></h2>
+        <p class="section-lead reveal">Uma seleção dos meus 33 projetos de código aberto no GitHub, com foco em microcontroladores e robótica. Clique em qualquer card para abrir o repositório.</p>
 
-        <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos (33)</button>
-          <button class="filter-btn" data-filter="flutter-dart" aria-pressed="false">Flutter / Dart</button>
-          <button class="filter-btn" data-filter="php-node" aria-pressed="false">PHP / Node.js</button>
-          <button class="filter-btn" data-filter="arduino-esp32" aria-pressed="false">Arduino / ESP32</button>
-          <button class="filter-btn" data-filter="python-cpp-csharp" aria-pressed="false">Python / C++ / C#</button>
-          <button class="filter-btn" data-filter="mecatronica" aria-pressed="false">Mecatrônica</button>
-        </div>
-        <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
-
-        <div class="projects-grid" id="projectsGrid">
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/calculadora-imc-dart" target="_blank" rel="noopener" aria-label="Calculadora de IMC (Dart) no GitHub">
-            <img class="project-cover" src="assets/projetos/calculadora-imc-dart.svg" alt="Capa do projeto Calculadora de IMC (Dart)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">⚖️</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Calculadora de IMC (Dart)</h3>
-            <p>Calcula o índice de massa corporal e classifica o resultado, com leitura pelo terminal.</p>
-            <p class="project-tech">Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/calculadora-notas-flutter" target="_blank" rel="noopener" aria-label="Calculadora de Notas — Flutter no GitHub">
-            <img class="project-cover" src="assets/projetos/calculadora-notas-flutter.svg" alt="Capa do projeto Calculadora de Notas — Flutter" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🧮</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Calculadora de Notas — Flutter</h3>
-            <p>App que calcula a média de 4 notas e mostra a situação do aluno: aprovado, recuperação ou reprovado.</p>
-            <p class="project-tech">Flutter · Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/cliente-api-dart" target="_blank" rel="noopener" aria-label="Cliente de API REST (Dart) no GitHub">
-            <img class="project-cover" src="assets/projetos/cliente-api-dart.svg" alt="Capa do projeto Cliente de API REST (Dart)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🌐</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Cliente de API REST (Dart)</h3>
-            <p>Consome uma API pública de usuários (JSONPlaceholder) com HttpClient nativo, sem pacotes externos, e resume os dados.</p>
-            <p class="project-tech">Dart · HttpClient</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/controle-presenca-flutter" target="_blank" rel="noopener" aria-label="Controle de Presença — Flutter no GitHub">
-            <img class="project-cover" src="assets/projetos/controle-presenca-flutter.svg" alt="Capa do projeto Controle de Presença — Flutter" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🙋</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Controle de Presença — Flutter</h3>
-            <p>Chamada de turma com busca de alunos, marcação de presença e percentual calculado na hora.</p>
-            <p class="project-tech">Flutter · Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/conversor-unidades-flutter" target="_blank" rel="noopener" aria-label="Conversor de Unidades (Flutter) no GitHub">
-            <img class="project-cover" src="assets/projetos/conversor-unidades-flutter.svg" alt="Capa do projeto Conversor de Unidades (Flutter)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🔄</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Conversor de Unidades (Flutter)</h3>
-            <p>App que converte metros/km, Celsius/Fahrenheit e kg/libras em tempo real enquanto digita.</p>
-            <p class="project-tech">Flutter · Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/cronometro-treino-flutter" target="_blank" rel="noopener" aria-label="Cronômetro de Treino Intervalado (Flutter) no GitHub">
-            <img class="project-cover" src="assets/projetos/cronometro-treino-flutter.svg" alt="Capa do projeto Cronômetro de Treino Intervalado (Flutter)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">⏱️</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Cronômetro de Treino Intervalado (Flutter)</h3>
-            <p>Cronômetro para treino intervalado (ex.: 40s exercício / 20s descanso) com rodadas, pausa e barra de progresso.</p>
-            <p class="project-tech">Flutter · Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/gerenciador-tarefas-dart" target="_blank" rel="noopener" aria-label="Gerenciador de Tarefas (Dart) no GitHub">
-            <img class="project-cover" src="assets/projetos/gerenciador-tarefas-dart.svg" alt="Capa do projeto Gerenciador de Tarefas (Dart)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🗂️</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Gerenciador de Tarefas (Dart)</h3>
-            <p>CRUD de tarefas no terminal com prioridade, conclusão e salvamento em JSON.</p>
-            <p class="project-tech">Dart · JSON</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="flutter-dart" href="https://github.com/BrunoxDev/lista-compras-flutter" target="_blank" rel="noopener" aria-label="Lista de Compras (Flutter) no GitHub">
-            <img class="project-cover" src="assets/projetos/lista-compras-flutter.svg" alt="Capa do projeto Lista de Compras (Flutter)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🛒</span><span class="project-tag">Flutter / Dart</span></div>
-            <h3>Lista de Compras (Flutter)</h3>
-            <p>Lista de compras com adicionar, marcar como comprado, remover com deslize e total estimado.</p>
-            <p class="project-tech">Flutter · Dart</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="php-node" href="https://github.com/BrunoxDev/api-notas-node" target="_blank" rel="noopener" aria-label="API de Notas Escolares — Node.js no GitHub">
-            <img class="project-cover" src="assets/projetos/api-notas-node.svg" alt="Capa do projeto API de Notas Escolares — Node.js" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">📝</span><span class="project-tag">PHP / Node.js</span></div>
-            <h3>API de Notas Escolares — Node.js</h3>
-            <p>API REST de notas escolares em Node.js puro, sem dependências, com cálculo de média.</p>
-            <p class="project-tech">Node.js · REST</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="php-node" href="https://github.com/BrunoxDev/api-tarefas-php" target="_blank" rel="noopener" aria-label="API de Tarefas — PHP no GitHub">
-            <img class="project-cover" src="assets/projetos/api-tarefas-php.svg" alt="Capa do projeto API de Tarefas — PHP" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">✅</span><span class="project-tag">PHP / Node.js</span></div>
-            <h3>API de Tarefas — PHP</h3>
-            <p>API REST de tarefas em PHP puro, com respostas JSON e códigos HTTP corretos.</p>
-            <p class="project-tech">PHP · REST · JSON</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="php-node" href="https://github.com/BrunoxDev/chat-tempo-real-node" target="_blank" rel="noopener" aria-label="Chat em Tempo Real — Node.js no GitHub">
-            <img class="project-cover" src="assets/projetos/chat-tempo-real-node.svg" alt="Capa do projeto Chat em Tempo Real — Node.js" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">💬</span><span class="project-tag">PHP / Node.js</span></div>
-            <h3>Chat em Tempo Real — Node.js</h3>
-            <p>Chat em tempo real com Server-Sent Events, sem bibliotecas externas.</p>
-            <p class="project-tech">Node.js · SSE</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="php-node" href="https://github.com/BrunoxDev/sistema-biblioteca-php" target="_blank" rel="noopener" aria-label="Sistema de Biblioteca — PHP no GitHub">
-            <img class="project-cover" src="assets/projetos/sistema-biblioteca-php.svg" alt="Capa do projeto Sistema de Biblioteca — PHP" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">📚</span><span class="project-tag">PHP / Node.js</span></div>
-            <h3>Sistema de Biblioteca — PHP</h3>
-            <p>CRUD de livros de biblioteca com PHP, SQLite e PDO com prepared statements.</p>
-            <p class="project-tech">PHP · SQLite · PDO</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/alarme-presenca-arduino" target="_blank" rel="noopener" aria-label="Alarme de Presença (Arduino) no GitHub">
-            <img class="project-cover" src="assets/projetos/alarme-presenca-arduino.svg" alt="Capa do projeto Alarme de Presença (Arduino)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🚨</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Alarme de Presença (Arduino)</h3>
-            <p>Alarme com sensor ultrassônico HC-SR04: se algo se aproxima a menos de 30 cm, buzzer e LED disparam.</p>
-            <p class="project-tech">Arduino · HC-SR04</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/bussola-digital-microbit" target="_blank" rel="noopener" aria-label="Bússola Digital — Micro:bit no GitHub">
-            <img class="project-cover" src="assets/projetos/bussola-digital-microbit.svg" alt="Capa do projeto Bússola Digital — Micro:bit" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🧭</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Bússola Digital — Micro:bit</h3>
-            <p>Bússola digital com o magnetômetro do Micro:bit, calibração e pontos cardeais na matriz de LEDs.</p>
-            <p class="project-tech">Micro:bit · Python</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
+        <div class="projects-grid" id="projectsPreview">
           <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/carrinho-seguidor-linha-arduino" target="_blank" rel="noopener" aria-label="Carrinho Seguidor de Linha (Arduino) no GitHub">
             <img class="project-cover" src="assets/projetos/carrinho-seguidor-linha-arduino.svg" alt="Capa do projeto Carrinho Seguidor de Linha (Arduino)" loading="lazy" width="640" height="360">
             <div class="project-top"><span class="project-icon" aria-hidden="true">🏎️</span><span class="project-tag">Arduino / ESP32</span></div>
@@ -274,43 +138,6 @@
             <p class="project-tech">Arduino · L298N · PWM</p>
             <span class="project-link">Ver no GitHub →</span>
           </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/controle-rele-web-esp32" target="_blank" rel="noopener" aria-label="Controle de Relé pela Web (ESP32) no GitHub">
-            <img class="project-cover" src="assets/projetos/controle-rele-web-esp32.svg" alt="Capa do projeto Controle de Relé pela Web (ESP32)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">💡</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Controle de Relé pela Web (ESP32)</h3>
-            <p>Servidor web no ESP32 com página simples para ligar/desligar um relé (lâmpada, ventilador) pelo celular na mesma rede.</p>
-            <p class="project-tech">ESP32 · Web</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/dado-eletronico-microbit" target="_blank" rel="noopener" aria-label="Dado Eletrônico — Micro:bit no GitHub">
-            <img class="project-cover" src="assets/projetos/dado-eletronico-microbit.svg" alt="Capa do projeto Dado Eletrônico — Micro:bit" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🎲</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Dado Eletrônico — Micro:bit</h3>
-            <p>Dado eletrônico: sacuda o Micro:bit ou aperte o botão e o número sorteado aparece na matriz de LEDs.</p>
-            <p class="project-tech">Micro:bit · Python</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/datalogger-sensores-esp32" target="_blank" rel="noopener" aria-label="Data Logger de Sensores (ESP32) no GitHub">
-            <img class="project-cover" src="assets/projetos/datalogger-sensores-esp32.svg" alt="Capa do projeto Data Logger de Sensores (ESP32)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">📈</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Data Logger de Sensores (ESP32)</h3>
-            <p>Registra leituras de luminosidade (LDR) e temperatura interna com carimbo de tempo via NTP e serve os últimos registros em JSON.</p>
-            <p class="project-tech">ESP32 · NTP · JSON</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/estacao-meteorologica-esp32" target="_blank" rel="noopener" aria-label="Estação Meteorológica — ESP32 no GitHub">
-            <img class="project-cover" src="assets/projetos/estacao-meteorologica-esp32.svg" alt="Capa do projeto Estação Meteorológica — ESP32" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🌦️</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Estação Meteorológica — ESP32</h3>
-            <p>Estação meteorológica com DHT22 e servidor web no ESP32, com alerta de calor.</p>
-            <p class="project-tech">ESP32 · DHT22 · Web</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
           <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/garra-mecanica-arduino" target="_blank" rel="noopener" aria-label="Garra Mecânica com Servos (Arduino) no GitHub">
             <img class="project-cover" src="assets/projetos/garra-mecanica-arduino.svg" alt="Capa do projeto Garra Mecânica com Servos (Arduino)" loading="lazy" width="640" height="360">
             <div class="project-top"><span class="project-icon" aria-hidden="true">🦀</span><span class="project-tag">Arduino / ESP32</span></div>
@@ -319,16 +146,14 @@
             <p class="project-tech">Arduino · Servos</p>
             <span class="project-link">Ver no GitHub →</span>
           </a>
-
-          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/monitor-temperatura-mqtt-esp32" target="_blank" rel="noopener" aria-label="Monitor de Temperatura via MQTT (ESP32) no GitHub">
-            <img class="project-cover" src="assets/projetos/monitor-temperatura-mqtt-esp32.svg" alt="Capa do projeto Monitor de Temperatura via MQTT (ESP32)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🌡️</span><span class="project-tag">Arduino / ESP32</span></div>
-            <h3>Monitor de Temperatura via MQTT (ESP32)</h3>
-            <p>ESP32 lê um DHT22 e publica temperatura/umidade em um broker MQTT a cada 10 segundos; também recebe comando para ligar um LED.</p>
-            <p class="project-tech">ESP32 · MQTT · DHT22</p>
+          <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/estacao-meteorologica-esp32" target="_blank" rel="noopener" aria-label="Estação Meteorológica — ESP32 no GitHub">
+            <img class="project-cover" src="assets/projetos/estacao-meteorologica-esp32.svg" alt="Capa do projeto Estação Meteorológica — ESP32" loading="lazy" width="640" height="360">
+            <div class="project-top"><span class="project-icon" aria-hidden="true">🌦️</span><span class="project-tag">Arduino / ESP32</span></div>
+            <h3>Estação Meteorológica — ESP32</h3>
+            <p>Estação meteorológica com DHT22 e servidor web no ESP32, com alerta de calor.</p>
+            <p class="project-tech">ESP32 · DHT22 · Web</p>
             <span class="project-link">Ver no GitHub →</span>
           </a>
-
           <a class="project-card reveal" data-category="arduino-esp32" href="https://github.com/BrunoxDev/semaforo-inteligente-arduino" target="_blank" rel="noopener" aria-label="Semáforo Inteligente — Arduino no GitHub">
             <img class="project-cover" src="assets/projetos/semaforo-inteligente-arduino.svg" alt="Capa do projeto Semáforo Inteligente — Arduino" loading="lazy" width="640" height="360">
             <div class="project-top"><span class="project-icon" aria-hidden="true">🚦</span><span class="project-tag">Arduino / ESP32</span></div>
@@ -337,88 +162,6 @@
             <p class="project-tech">Arduino · millis()</p>
             <span class="project-link">Ver no GitHub →</span>
           </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/analise-notas-python" target="_blank" rel="noopener" aria-label="Análise de Notas da Turma (Python) no GitHub">
-            <img class="project-cover" src="assets/projetos/analise-notas-python.svg" alt="Capa do projeto Análise de Notas da Turma (Python)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">📊</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Análise de Notas da Turma (Python)</h3>
-            <p>Lê notas de um CSV e calcula média, mediana, desvio e percentual de aprovados por turma.</p>
-            <p class="project-tech">Python · CSV</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/api-alunos-csharp" target="_blank" rel="noopener" aria-label="API de Alunos (C# / ASP.NET Core mínimo) no GitHub">
-            <img class="project-cover" src="assets/projetos/api-alunos-csharp.svg" alt="Capa do projeto API de Alunos (C# / ASP.NET Core mínimo)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🎓</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>API de Alunos (C# / ASP.NET Core mínimo)</h3>
-            <p>API REST mínima com endpoints para listar, cadastrar e buscar alunos, usando Minimal APIs do ASP.NET Core.</p>
-            <p class="project-tech">C# · ASP.NET Core</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/controle-estoque-csharp" target="_blank" rel="noopener" aria-label="Controle de Estoque (C#) no GitHub">
-            <img class="project-cover" src="assets/projetos/controle-estoque-csharp.svg" alt="Capa do projeto Controle de Estoque (C#)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">📦</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Controle de Estoque (C#)</h3>
-            <p>Cadastro de produtos com entrada, saída e alerta de estoque mínimo, usando classes e LINQ.</p>
-            <p class="project-tech">C# · LINQ</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/jogo-adivinhacao-csharp" target="_blank" rel="noopener" aria-label="Jogo de Adivinhação (C#) no GitHub">
-            <img class="project-cover" src="assets/projetos/jogo-adivinhacao-csharp.svg" alt="Capa do projeto Jogo de Adivinhação (C#)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🔢</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Jogo de Adivinhação (C#)</h3>
-            <p>Jogo de console em que o computador sorteia um número de 1 a 100 e o jogador tenta adivinhar com dicas de maior/menor.</p>
-            <p class="project-tech">C# · Console</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/jogo-velha-python" target="_blank" rel="noopener" aria-label="Jogo da Velha com IA Minimax (Python) no GitHub">
-            <img class="project-cover" src="assets/projetos/jogo-velha-python.svg" alt="Capa do projeto Jogo da Velha com IA Minimax (Python)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">⭕</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Jogo da Velha com IA Minimax (Python)</h3>
-            <p>Jogo da velha no terminal contra o computador, que joga de forma perfeita com o algoritmo minimax.</p>
-            <p class="project-tech">Python · Minimax</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/ordenacao-busca-cpp" target="_blank" rel="noopener" aria-label="Ordenação e Busca (C++) no GitHub">
-            <img class="project-cover" src="assets/projetos/ordenacao-busca-cpp.svg" alt="Capa do projeto Ordenação e Busca (C++)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🔍</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Ordenação e Busca (C++)</h3>
-            <p>Bubblesort, quicksort e busca binária implementados do zero, com contagem de comparações.</p>
-            <p class="project-tech">C++ · Algoritmos</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/organizador-arquivos-python" target="_blank" rel="noopener" aria-label="Organizador de Arquivos (Python) no GitHub">
-            <img class="project-cover" src="assets/projetos/organizador-arquivos-python.svg" alt="Capa do projeto Organizador de Arquivos (Python)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🗃️</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Organizador de Arquivos (Python)</h3>
-            <p>Organiza uma pasta separando arquivos por extensão em subpastas (imagens, documentos, vídeos etc.).</p>
-            <p class="project-tech">Python · Automação</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/pilha-fila-cpp" target="_blank" rel="noopener" aria-label="Pilha e Fila (C++) no GitHub">
-            <img class="project-cover" src="assets/projetos/pilha-fila-cpp.svg" alt="Capa do projeto Pilha e Fila (C++)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🥞</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Pilha e Fila (C++)</h3>
-            <p>Implementação manual de pilha (LIFO) e fila (FIFO) com vetor dinâmico, sem usar contêineres prontos.</p>
-            <p class="project-tech">C++ · Estruturas de dados</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
-          <a class="project-card reveal" data-category="python-cpp-csharp" href="https://github.com/BrunoxDev/simulador-fila-banco-cpp" target="_blank" rel="noopener" aria-label="Simulador de Fila de Banco (C++) no GitHub">
-            <img class="project-cover" src="assets/projetos/simulador-fila-banco-cpp.svg" alt="Capa do projeto Simulador de Fila de Banco (C++)" loading="lazy" width="640" height="360">
-            <div class="project-top"><span class="project-icon" aria-hidden="true">🏦</span><span class="project-tag">Python / C++ / C#</span></div>
-            <h3>Simulador de Fila de Banco (C++)</h3>
-            <p>Simulação de eventos discretos: clientes chegam, esperam e são atendidos por caixas; calcula tempo médio de espera.</p>
-            <p class="project-tech">C++ · Simulação</p>
-            <span class="project-link">Ver no GitHub →</span>
-          </a>
-
           <a class="project-card reveal" data-category="mecatronica" href="https://github.com/BrunoxDev/cinematica-braco-robotico" target="_blank" rel="noopener" aria-label="Cinemática de Braço Robótico 2DOF no GitHub">
             <img class="project-cover" src="assets/projetos/cinematica-braco-robotico.svg" alt="Capa do projeto Cinemática de Braço Robótico 2DOF" loading="lazy" width="640" height="360">
             <div class="project-top"><span class="project-icon" aria-hidden="true">🦾</span><span class="project-tag">Mecatrônica</span></div>
@@ -427,7 +170,6 @@
             <p class="project-tech">Python · Cinemática 2DOF</p>
             <span class="project-link">Ver no GitHub →</span>
           </a>
-
           <a class="project-card reveal" data-category="mecatronica" href="https://github.com/BrunoxDev/controle-motor-dc-pid" target="_blank" rel="noopener" aria-label="Controle PID de Motor DC — Simulação no GitHub">
             <img class="project-cover" src="assets/projetos/controle-motor-dc-pid.svg" alt="Capa do projeto Controle PID de Motor DC — Simulação" loading="lazy" width="640" height="360">
             <div class="project-top"><span class="project-icon" aria-hidden="true">🎛️</span><span class="project-tag">Mecatrônica</span></div>
@@ -438,27 +180,7 @@
           </a>
         </div>
 
-        <form class="admin-box" id="formProjeto" hidden>
-          <h3>➕ Adicionar repositório / projeto</h3>
-          <div class="admin-grid">
-            <label>Nome<input id="projNome" required maxlength="120" placeholder="ex.: Carrinho seguidor de linha"></label>
-            <label>Link<input id="projLink" type="url" required placeholder="https://github.com/BrunoxDev/..."></label>
-            <label>Categoria
-              <select id="projCategoria">
-                <option value="flutter-dart">Flutter / Dart</option>
-                <option value="php-node">PHP / Node.js</option>
-                <option value="arduino-esp32">Arduino / ESP32</option>
-                <option value="python-cpp-csharp">Python / C++ / C#</option>
-                <option value="mecatronica">Mecatrônica</option>
-                <option value="outros">Outros</option>
-              </select>
-            </label>
-            <label>Tecnologias<input id="projTech" maxlength="120" placeholder="ex.: Arduino · C++"></label>
-          </div>
-          <label>Descrição<textarea id="projDesc" rows="2" maxlength="400" placeholder="O que é esse projeto?"></textarea></label>
-          <button class="btn btn-primary" type="submit">Publicar projeto</button>
-          <p class="admin-msg" id="projMsg" role="status"></p>
-        </form>
+        <p class="projects-more reveal"><a class="btn btn-primary btn-lg" href="projetos.html">Ver todos os projetos →</a></p>
       </div>
     </section>
 
@@ -588,6 +310,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>

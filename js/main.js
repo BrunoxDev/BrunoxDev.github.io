@@ -278,13 +278,13 @@ function configurarAreaBruno(){
     if(souAdmin){await sbSite.auth.signOut(); atualizarAdmin(); return;}
     overlay.hidden=false; document.getElementById("loginUsuario").focus();
   };
-  document.getElementById("loginFechar").onclick=()=>overlay.hidden=true;
-  overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.hidden=true;});
-  document.getElementById("loginOlho").onclick=()=>{
+  const fechar=document.getElementById("loginFechar"); if(fechar) fechar.onclick=()=>overlay.hidden=true;
+  if(overlay) overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.hidden=true;});
+  const olho=document.getElementById("loginOlho"); if(olho) olho.onclick=()=>{
     const i=document.getElementById("loginSenha");
     i.type=i.type==="password"?"text":"password";
   };
-  document.getElementById("formLogin").onsubmit=async e=>{
+  const formLogin=document.getElementById("formLogin"); if(formLogin) formLogin.onsubmit=async e=>{
     e.preventDefault();
     const msg=document.getElementById("loginMsg"); msg.textContent="Entrando…";
     const usuario=document.getElementById("loginUsuario").value.trim().toLowerCase();
@@ -294,9 +294,9 @@ function configurarAreaBruno(){
     overlay.hidden=true; msg.textContent="";
     await atualizarAdmin();
     if(!souAdmin) alert("Login feito, mas esta conta não é admin.");
-    else document.getElementById("posts").scrollIntoView({behavior:"smooth"});
+    else {const sec=document.getElementById("posts"); if(sec) sec.scrollIntoView({behavior:"smooth"});}
   };
-  document.getElementById("formPost").onsubmit=async e=>{
+  const formPost=document.getElementById("formPost"); if(formPost) formPost.onsubmit=async e=>{
     e.preventDefault();
     const msg=document.getElementById("postMsg");
     const texto=document.getElementById("postTexto").value.trim();
@@ -305,7 +305,7 @@ function configurarAreaBruno(){
     if(error){msg.textContent="Erro ao publicar: "+error.message;return;}
     e.target.reset(); msg.textContent="✅ Post publicado!"; carregarPosts();
   };
-  document.getElementById("formProjeto").onsubmit=async e=>{
+  const formProjeto=document.getElementById("formProjeto"); if(formProjeto) formProjeto.onsubmit=async e=>{
     e.preventDefault();
     const msg=document.getElementById("projMsg");
     const {error}=await sbSite.from("site_projects").insert({
