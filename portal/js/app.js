@@ -1796,7 +1796,7 @@ function ligarFormsAdmin() {
       const caixa = $("#alunoGerado");
       caixa.innerHTML = `<div class="sucesso">Criando login do aluno...</div>`;
       try {
-        const {data, error} = await sb.functions.invoke("criar-aluno", {
+        const {data, error} = await sb.functions.invoke("smart-endpoint", {
           body: {nome, class_id: turma.id, school_id: turma.school_id}
         });
         if (error || !data || data.erro) throw new Error((data && data.erro) || (error && error.message) || "falha");
